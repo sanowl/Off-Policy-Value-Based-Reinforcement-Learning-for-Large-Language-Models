@@ -1,0 +1,40 @@
+# Offline smoke test: tiny random model + builtin arithmetic, no downloads / GPU.
+# Verifies the full Algorithm-1 pipeline (rollout -> buffer -> ReVal update ->
+# ref reset) end to end on CPU/MPS in seconds. NOT meant to produce a good model.
+algorithm: reval
+beta: 0.1
+reward_transform: zero_one
+
+model_name: hf-internal-testing/tiny-random-gpt2
+prompt_template: qwen
+dtype: float32
+device: cpu
+
+train_source: builtin
+train_limit: 64
+
+num_prompts: 4
+rollouts_per_prompt: 4
+temperature: 1.0
+top_p: 1.0
+max_prompt_len: 64
+max_new_tokens: 16
+rollout_backend: hf
+
+buffer_capacity: 32
+updates_per_round: 2
+update_batch_size: 8
+
+lr: 1.0e-4
+grad_clip: 1.0
+micro_batch_size: 4
+total_iterations: 3
+
+ref_reset_steps: 2
+
+eval_every: 0               # disable eval in the smoke test
+save_every: null
+eval_sources: {}
+
+output_dir: outputs/tiny_smoke
+run_name: tiny_smoke

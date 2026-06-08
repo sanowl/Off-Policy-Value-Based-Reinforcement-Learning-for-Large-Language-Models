@@ -1,0 +1,10 @@
+torch>=2.2
+transformers>=4.44
+datasets>=2.19
+accelerate>=0.30
+numpy
+pyyaml
+# optional, stronger symbolic answer checking:
+# math_verify
+# optional, high-throughput rollout backend (rollout_backend: vllm):
+# vllm

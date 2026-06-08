@@ -1,0 +1,44 @@
+# ReVal on Qwen2.5-Math-7B (Sec. 5.3 + Appendix A).
+# Non-reasoning model: shorter (~600 token) responses, faster convergence; the
+# paper enables reward normalization + periodic ref reset to exploit negatives.
+algorithm: reval
+beta: 0.02                  # shorter responses -> larger beta keeps comparable regularization
+reward_transform: group_norm
+
+model_name: Qwen/Qwen2.5-Math-7B
+prompt_template: qwen
+dtype: bfloat16
+attn_implementation: flash_attention_2
+device: auto
+
+train_source: agentica-org/DeepScaleR-Preview-Dataset
+train_split: train
+
+num_prompts: 128
+rollouts_per_prompt: 8
+temperature: 1.0
+top_p: 1.0
+max_prompt_len: 1024
+max_new_tokens: 8192        # 8K token limit
+rollout_backend: vllm
+
+buffer_capacity: 5120
+updates_per_round: 2
+update_batch_size: 1024
+
+lr: 1.0e-6
+grad_clip: 1.0
+micro_batch_size: 8
+total_iterations: 650
+
+ref_reset_steps: 200
+
+eval_every: 10
+eval_samples_per_prompt: 16
+eval_cap: 100
+eval_benchmarks: [aime, aime25, amc, math, minerva, olympiad, gpqa]
+eval_sources: {}
+
+output_dir: outputs/reval_qwen_7b
+run_name: reval_qwen_7b
+save_every: 100

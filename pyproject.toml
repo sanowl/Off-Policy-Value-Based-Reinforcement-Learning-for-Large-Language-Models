@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reval"
+version = "0.1.0"
+description = "Off-Policy Value-Based Reinforcement Learning for LLMs (ReVal)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.44",
+    "datasets>=2.19",
+    "accelerate>=0.30",
+    "numpy",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+verify = ["math_verify"]
+vllm = ["vllm"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["reval"]

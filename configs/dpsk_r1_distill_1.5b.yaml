@@ -1,0 +1,42 @@
+# ReVal on DeepSeek-R1-Distill-Qwen-1.5B (paper main setting, Sec. 5.1 + Appendix A).
+algorithm: reval
+beta: 0.002                # 1.5B reasoning model: ~5K-token responses -> small beta
+reward_transform: zero_one
+
+model_name: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+prompt_template: dpsk
+dtype: bfloat16
+attn_implementation: flash_attention_2
+device: auto
+
+train_source: agentica-org/DeepScaleR-Preview-Dataset
+train_split: train
+
+num_prompts: 128            # M = 128 prompts / generation round
+rollouts_per_prompt: 8      # N = 8 rollouts
+temperature: 1.0
+top_p: 1.0
+max_prompt_len: 1024
+max_new_tokens: 8192        # 8K context for long CoT
+rollout_backend: vllm
+
+buffer_capacity: 5120       # M
+updates_per_round: 2        # K (expected reuse ~2x)
+update_batch_size: 1024     # B
+
+lr: 1.0e-6
+grad_clip: 1.0
+micro_batch_size: 8
+total_iterations: 650
+
+ref_reset_steps: 200        # periodic reference reset (Sec. 5.5.2)
+
+eval_every: 10
+eval_samples_per_prompt: 16 # avg@16
+eval_cap: 100
+eval_benchmarks: [aime, aime25, amc, math, minerva, olympiad, gpqa]
+eval_sources: {}            # fill with jsonl paths / HF ids, e.g. {math: "path/to/math_test.jsonl"}
+
+output_dir: outputs/reval_dpsk_1.5b
+run_name: reval_dpsk_1.5b
+save_every: 100
